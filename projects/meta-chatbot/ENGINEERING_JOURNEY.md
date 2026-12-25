@@ -86,7 +86,7 @@ Six days after the system went live, the bot stopped responding. The error code 
 
 The diagnosis was slow because two separate bugs were active simultaneously, and they shared symptom space.
 
-**Bug A — Token and Portfolio Hierarchy**: The original system user had been restricted by Meta due to an advertising compliance issue. A new system user was created, assets were assigned, permissions were set. But the token continued to fail. The issue was structural: the WhatsApp Business Account sat inside a sub-portfolio, which was linked to a parent portfolio that had not completed business verification at the required level. Tokens generated from the sub-portfolio level were not inheriting the necessary permissions. The fix required generating the token from the top-level portfolio account.
+**Bug A — Token and Portfolio Hierarchy**: The original system user had lost access. A new system user was created, assets were assigned, permissions were set. But the token continued to fail. The issue was structural: the WhatsApp Business Account sat inside a sub-portfolio linked to a parent portfolio. Tokens generated from the sub-portfolio level were not inheriting the necessary permissions. The fix required generating the token from the top-level portfolio account.
 
 **Bug B — Button Title Character Limit**: Once Bug A was resolved, a new error code appeared: `131009`. The main menu button title "🗓 Randevu Gör/Düzenle" was 22 characters long. Meta's limit for button titles is 20 characters. The emoji counted as 2. The button had been over-limit since the system launched, but the error was masked by Bug A — the request never reached the button validation layer while the token was invalid.
 

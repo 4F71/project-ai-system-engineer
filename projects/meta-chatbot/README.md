@@ -1,6 +1,6 @@
-# Gelecek Psikoloji — WhatsApp Appointment Automation
+# Meta Chatbot — WhatsApp Appointment Automation
 
-**Production case study.** A fully autonomous scheduling assistant built for a psychology clinic in Ankara, Turkey. Live since June 2026.
+**Production case study.** A fully autonomous scheduling assistant built for a psychology clinic in Turkey. Live since June 2026.
 
 ---
 
