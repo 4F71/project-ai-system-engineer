@@ -1,6 +1,6 @@
 # Architecture Deep Dive
 
-Engineering decisions behind the Gelecek Psikoloji appointment system.
+Engineering decisions behind the WhatsApp appointment system.
 
 ---
 
@@ -134,7 +134,7 @@ No browser, no consent flow, no token rotation. The calendar integration has bee
 
 ## 6. Timezone Architecture
 
-Railway servers run in UTC. The clinic is in Ankara, UTC+3 (Europe/Istanbul). Without explicit timezone handling, three classes of failure occur:
+Railway servers run in UTC. The clinic is in Turkey, UTC+3 (Europe/Istanbul). Without explicit timezone handling, three classes of failure occur:
 
 1. **Cron drift**: A cron scheduled at `0 9 * * *` fires at 09:00 UTC = 12:00 Istanbul. Reminder SMS arrives 3 hours late.
 
@@ -180,7 +180,7 @@ This prevents the "ghost appointment" scenario — a session that exists in the 
 | Rate limiting | Applied to webhook route | Applied to admin API only | Meta CDN IPs shared across all users — rate limit blocked all traffic |
 | Cron schedule | Fixed time (09:00 once) | Hourly idempotency check | Railway server restart risk; SMS deduplication requirement |
 | Log transport | File (error.log, combined.log) | Stdout only in production | Railway filesystem is ephemeral; files destroyed on redeploy |
-| Default password | Hardcoded `admin123` in seed | Env var with random fallback | Security audit — hardcoded credentials are a deployment risk |
+| Default password | Hardcoded in seed | Env var with random fallback | Security audit — hardcoded credentials are a deployment risk |
 
 ---
 
